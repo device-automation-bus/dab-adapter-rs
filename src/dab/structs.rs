@@ -22,6 +22,7 @@ pub enum RequestTypes {
     SystemRestartRequest,
     SystemLogsStartCollectionRequest,
     SystemLogsStopCollectionRequest,
+    SystemNetworkResetRequest,
     SystemSettingsListRequest,
     SystemSettingsGetRequest,
     SystemSettingsSetRequest,
@@ -455,6 +456,14 @@ pub struct StopSystemLogCollectionResponse {
     pub logArchive: String,
     pub remainingChunks: u32,
 }
+
+#[allow(non_snake_case)]
+#[derive(Default, Serialize, Deserialize)]
+pub struct NetworkResetRequest {}
+
+#[allow(non_snake_case)]
+#[derive(Default, Serialize, Deserialize)]
+pub struct NetworkResetResponse {}
 
 #[allow(non_snake_case)]
 #[derive(Default, Serialize, Deserialize)]

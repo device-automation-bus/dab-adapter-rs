@@ -64,6 +64,11 @@ fn call_function(json_str: String, request_type: RequestTypes) -> Result<String,
                 serde_json::from_str(&json_str).map_err(|e| DabError::Err400(e.to_string()))?;
             hw_specific::system::logs::stop_collection::process(dab_request)
         }
+        RequestTypes::SystemNetworkResetRequest => {
+            let dab_request: structs::NetworkResetRequest =
+                serde_json::from_str(&json_str).map_err(|e| DabError::Err400(e.to_string()))?;
+            hw_specific::system::network_reset::process(dab_request)
+        }
         RequestTypes::SystemSettingsListRequest => {
             let dab_request: structs::ListSystemSettingsRequest =
                 serde_json::from_str(&json_str).map_err(|e| DabError::Err400(e.to_string()))?;
