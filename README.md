@@ -175,6 +175,7 @@ This version currently supports the following DAB operations:
 | system/logs/stop-collection      |    Yes    |
 | system/power-mode/get            |    Yes    |
 | system/power-mode/set            |    Yes    |
+| system/factory-reset             |    Yes    |
 | system/settings/list             |    Yes    |
 | system/settings/get              |    Yes    |
 | system/settings/set              |    Yes    |
