@@ -22,6 +22,9 @@ pub enum RequestTypes {
     SystemRestartRequest,
     SystemLogsStartCollectionRequest,
     SystemLogsStopCollectionRequest,
+    SystemPowerModeGetRequest,
+    SystemPowerModeSetRequest,
+    SystemFactoryResetRequest,
     SystemSettingsListRequest,
     SystemSettingsGetRequest,
     SystemSettingsSetRequest,
@@ -437,6 +440,40 @@ pub struct RestartRequest {}
 #[derive(Default, Serialize, Deserialize)]
 pub struct RestartResponse {}
 
+#[allow(dead_code)]
+#[derive(Clone, Default, Serialize, Deserialize, PartialEq, Eq, Debug)]
+pub enum PowerMode {
+    #[default]
+    Active,
+    Standby,
+    // The DAB wire format for this mode is "Deep Sleep"; "DeepSleep" is also
+    // accepted on requests since the specification uses both spellings.
+    #[serde(rename = "Deep Sleep", alias = "DeepSleep")]
+    DeepSleep,
+}
+
+#[allow(non_snake_case)]
+#[derive(Default, Serialize, Deserialize)]
+pub struct GetPowerModeRequest {}
+
+#[allow(non_snake_case)]
+#[derive(Default, Serialize, Deserialize)]
+pub struct GetPowerModeResponse {
+    pub powerMode: PowerMode,
+}
+
+#[allow(non_snake_case)]
+#[derive(Default, Serialize, Deserialize)]
+pub struct SetPowerModeRequest {
+    pub powerMode: PowerMode,
+}
+
+#[allow(non_snake_case)]
+#[derive(Default, Serialize, Deserialize)]
+pub struct SetPowerModeResponse {
+    pub powerMode: PowerMode,
+}
+
 #[allow(non_snake_case)]
 #[derive(Default, Serialize, Deserialize)]
 pub struct StartSystemLogCollectionRequest {}
@@ -455,6 +492,14 @@ pub struct StopSystemLogCollectionResponse {
     pub logArchive: String,
     pub remainingChunks: u32,
 }
+
+#[allow(non_snake_case)]
+#[derive(Default, Serialize, Deserialize)]
+pub struct FactoryResetRequest {}
+
+#[allow(non_snake_case)]
+#[derive(Default, Serialize, Deserialize)]
+pub struct FactoryResetResponse {}
 
 #[allow(non_snake_case)]
 #[derive(Default, Serialize, Deserialize)]
