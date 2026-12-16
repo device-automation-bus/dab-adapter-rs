@@ -380,6 +380,7 @@ pub struct ListSystemSettingsResponse {
     pub audioVolume: AudioVolume,
     pub mute: bool,
     pub textToSpeech: bool,
+    pub highContrastText: bool,
 }
 
 #[allow(non_snake_case)]
@@ -403,6 +404,7 @@ pub struct GetSystemSettingsResponse {
     pub audioVolume: u32,
     pub mute: bool,
     pub textToSpeech: bool,
+    pub highContrastText: bool,
 }
 
 #[allow(non_snake_case)]
@@ -427,6 +429,7 @@ pub struct SetSystemSettingsRequest {
     pub screenSaverTimeout: Option<u32>,
     pub personalizedAds: Option<bool>,
     pub identifierForAdvertising: Option<String>,
+    pub highContrastText: Option<bool>,
 }
 
 #[allow(non_snake_case)]
