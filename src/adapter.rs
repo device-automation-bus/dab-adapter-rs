@@ -126,6 +126,10 @@ pub fn main() {
         RequestTypes::SystemLogsStopCollectionRequest,
     );
     handlers.insert(
+        "system/network-reset".to_string(),
+        RequestTypes::SystemNetworkResetRequest,
+    );
+    handlers.insert(
         "system/settings/list".to_string(),
         RequestTypes::SystemSettingsListRequest,
     );
